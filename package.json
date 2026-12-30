@@ -1,0 +1,9 @@
+{
+  "name": "sacode",
+  "version": "1.0.0",
+  "description": "Um globo de neve 3D para dar de presente no Natal.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node server.mjs", "test": "node --test" }
+}

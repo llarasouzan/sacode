@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sacode: um globo de neve para dar de presente</title>
+  <meta name="description" content="Monte um globo de neve 3D, escreva um recado e mande por link. Quem recebe desembrulha, sacode e dá corda na música.">
+  <meta name="theme-color" content="#c3271f">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/sacode.css" rel="stylesheet">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <main class="stage">
+    <section class="intro">
+      <h1 id="title">Sacode!</h1>
+      <p id="lead">Um globo de neve para dar de presente. Escreva o recado, mande o link e deixe a pessoa desembrulhar.</p>
+
+      <blockquote class="letter" id="letter" hidden>
+        <p id="letterText"></p>
+        <footer id="letterFrom"></footer>
+      </blockquote>
+      <a class="btn btn-cream" id="btnMine" href="./" hidden>Fazer o meu globo</a>
+
+      <button class="btn btn-cream d-lg-none" id="btnCompose" type="button" data-bs-toggle="offcanvas" data-bs-target="#composer" aria-controls="composer">Montar o presente</button>
+
+      <div class="offcanvas-lg offcanvas-bottom composer" tabindex="-1" id="composer" aria-labelledby="composerTitle">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title" id="composerTitle">Montar o presente</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#composer" aria-label="Fechar"></button>
+        </div>
+        <form class="offcanvas-body" id="form" autocomplete="off">
+          <fieldset>
+            <legend>Dentro do globo</legend>
+            <div class="scenes" id="scenes"></div>
+          </fieldset>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label" for="to">Para</label>
+              <input class="form-control" id="to" maxlength="24">
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="from">De</label>
+              <input class="form-control" id="from" maxlength="24">
+            </div>
+          </div>
+          <div>
+            <label class="form-label d-flex justify-content-between" for="message"><span>Recado</span><span id="count"></span></label>
+            <textarea class="form-control" id="message" rows="2" maxlength="240"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="song">Música</label>
+            <select class="form-select" id="song"></select>
+          </div>
+          <div class="d-grid gap-2">
+            <button class="btn btn-ink" type="submit">Copiar link do presente</button>
+            <button class="btn btn-line" type="button" id="btnPreview">Ver como chega</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="globe" aria-label="Globo de neve">
+      <canvas id="canvas" tabindex="0" role="img" aria-label="Globo de neve em 3D. Use as setas para girar e a barra de espaço para sacudir."></canvas>
+      <p class="fallback" id="fallback" hidden>Seu navegador não conseguiu abrir o globo em 3D. Tente em outro navegador ou ative a aceleração gráfica.</p>
+      <div class="unwrap" id="unwrap" hidden>
+        <button class="btn btn-cream btn-lg" id="btnOpen" type="button">Abrir o presente</button>
+      </div>
+      <div class="tools" id="tools">
+        <button class="btn btn-cream" id="btnShake" type="button"><i class="bi bi-snow" aria-hidden="true"></i>Sacudir</button>
+        <button class="btn btn-cream" id="btnWind" type="button" aria-pressed="false"><i class="bi bi-music-note-beamed" aria-hidden="true"></i><span>Dar corda</span></button>
+        <button class="btn btn-cream" id="btnPhoto" type="button"><i class="bi bi-camera" aria-hidden="true"></i>Foto</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-body"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
