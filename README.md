@@ -2,6 +2,8 @@
 
 Um globo de neve 3D para dar de presente no Natal. Você escreve o recado e manda o link; quem recebe desembrulha a caixa, sacode o globo e ouve a caixinha de música.
 
+**[Abrir o Sacode](https://laraemi.github.io/sacode/)**
+
 ![O globo com uma vila nevada, um trenzinho e a plaquinha "Para Vó Ângela"](docs/sacode.jpg)
 
 ## O que dá para fazer
